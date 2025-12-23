@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Memancing Sederhana</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#87ceeb, #1e90ff);
+      text-align: center;
+    }
+    h1 { color: #fff; }
+    #game {
+      background: #1e90ff;
+      border: 4px solid #0b3d91;
+      display: block;
+      margin: 10px auto;
+    }
+    #info {
+      color: #fff;
+      font-size: 18px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎣 Game Memancing</h1>
+  <div id="info">Skor: <span id="score">0</span></div>
+  <canvas id="game" width="400" height="500"></canvas>
+  <br />
+  <button onclick="castLine()">Lempar Kail</button>  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+
+    let score = 0;
+    let hookY = 50;
+    let hookDown = false;
+
+    // ikan
+    const fish = {
+      x: Math.random() * 350 + 25,
+      y: Math.random() * 200 + 250,
+      size: 20
+    };
+
+    function drawWater() {
+      ctx.fillStyle = '#1e90ff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawHook() {
+      ctx.strokeStyle = '#000';
+      ctx.beginPath();
+      ctx.moveTo(200, 0);
+      ctx.lineTo(200, hookY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(200, hookY + 5, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#555';
+      ctx.fill();
+    }
+
+    function drawFish() {
+      ctx.beginPath();
+      ctx.arc(fish.x, fish.y, fish.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'orange';
+      ctx.fill();
+    }
+
+    function castLine() {
+      if (!hookDown) hookDown = true;
+    }
+
+    function update
